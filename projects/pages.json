@@ -118,5 +118,11 @@
   "url": "/projects/arx-operator/",
   "stage": "Active",
   "blurb": "Install guide for your Hetzner cloud node (Tailscale-only services)."
+ },
+ "arx-152": {
+  "slug": "cognitive-os",
+  "url": "/projects/cognitive-os/",
+  "stage": "Active",
+  "blurb": "Intentional OS provisioning for donated hardware: anti-distraction, resource-routed, focus-first. ADB phone provisioning, laptop setup, FOSS app stack, LeechBlock, and locale-aware resource pages for community reentry."
  }
 }
