@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twyn — Platform Proposal · The ARX Foundation</title>
+<meta name="description" content="Twyn: a living knowledge infrastructure for transitional communities. Pilot: Switchpoint CRC, St. George, UT.">
+<link rel="canonical" href="https://www.thearxfoundation.org/projects/cognitive-os/twyn.html">
+<style>
+:root{--bg:#F5EFE4;--bgDark:#EDE3D4;--bgDeep:#E4D8C8;--ink:#1C1A17;--inkMid:#3E3428;--inkLight:#7A6A58;--border:#C8B89A;--borderLight:#DDD0BC;--rust:#7A3A1A;--rustMid:#A05A30;--rustLight:#C8824A;--teal:#2A6A6A;--tealLight:#4A9A8A;--gold:#8A6A1A;--goldLight:#C8A040;--mono:'Space Mono',monospace;--serif:'EB Garamond',Georgia,serif}
+*,*::before,*::after{box-sizing:border-box}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:var(--bgDark)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--rustMid)}
+*{scrollbar-width:thin;scrollbar-color:var(--border) var(--bgDark)}
+html,body{background:var(--bg);margin:0;padding:0}
+body{font-family:var(--serif);color:var(--ink);min-height:100vh;line-height:1.65;font-size:1.0625rem}
+a{color:var(--rust)}a:hover{color:var(--ink)}
+.label{font-family:var(--mono);font-size:9px;letter-spacing:4px;color:var(--rustLight);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}.label::after{content:'';flex:1;height:1px;background:var(--borderLight)}
+h2.sec{font-size:clamp(20px,3.5vw,32px);font-weight:700;font-style:italic;margin:0 0 20px;line-height:1.2;letter-spacing:-0.5px}
+p.body{font-size:15px;line-height:1.82;color:var(--inkMid);margin:0 0 18px}
+.divider{margin:36px 0;display:flex;align-items:center;gap:10px}.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--borderLight)}.divider::before{order:0}.divider::after{order:2}.divider-dot{width:5px;height:5px;background:var(--border);border-radius:50%;order:1}
+.callout{border-left:3px solid var(--rust);padding:16px 20px;background:var(--bgDark);margin:24px 0}.callout p{margin:0;font-style:italic}.callout.teal{border-left-color:var(--teal)}.callout.gold{border-left-color:var(--gold)}
+.chip{display:inline-block;font-family:var(--mono);font-size:10px;border:1px solid var(--border);color:var(--inkLight);padding:3px 9px;margin:0 6px 6px 0}
+
+header{border-bottom:1.5px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.header-inner{max-width:900px;padding:24px 48px 0}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.kicker{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--rustLight);text-transform:uppercase;margin-bottom:4px}
+.title{font-size:clamp(24px,4vw,38px);font-weight:700;font-style:italic;margin:0;line-height:1.1;letter-spacing:-1px}
+.sub-title{font-family:var(--mono);font-size:11px;color:var(--inkLight);letter-spacing:.5px}
+.tagline{font-size:13px;color:var(--inkLight);margin-top:4px;font-family:var(--mono);letter-spacing:.3px;line-height:1.5}
+.prepared{font-family:var(--mono);font-size:10px;color:var(--inkLight);text-align:right;line-height:1.8;flex-shrink:0}
+.prepared .dim{color:var(--border)}
+
+nav.tabs{display:flex;overflow-x:auto}
+nav.tabs button{background:none;border:none;border-bottom:2.5px solid transparent;color:var(--inkLight);padding:9px 16px;font-size:10px;font-family:var(--mono);letter-spacing:2px;text-transform:uppercase;cursor:pointer;white-space:nowrap;font-weight:400}
+nav.tabs button.active{border-bottom-color:var(--rust);color:var(--rust);font-weight:600}
+nav.tabs button .num{color:var(--border);margin-right:5px}
+nav.tabs button.active .num{color:var(--rustLight)}
+
+.menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--rust);padding:6px 10px;font-family:var(--mono);font-size:16px;cursor:pointer;line-height:1}
+.mobile-strip{display:none}
+.mobile-dropdown{display:none}
+.mobile-dropdown button{display:block;width:100%;text-align:left;background:none;border:none;border-left:3px solid transparent;color:var(--inkMid);padding:11px 16px;font-size:11px;font-family:var(--mono);letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+.mobile-dropdown button.active{background:var(--bgDeep);border-left-color:var(--rust);color:var(--rust)}
+.mobile-dropdown button .num{margin-right:8px}
+.mobile-dropdown button.active .num{color:var(--rustLight)}
+.mobile-dropdown button:not(.active) .num{color:var(--border)}
+
+main{padding:48px 48px 0;max-width:900px}
+.section{display:none}.section.active{display:block}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--bgDark);border-top:1.5px solid var(--border);padding:13px 48px;display:flex;justify-content:space-between;align-items:center;z-index:100}
+.bottom-nav button{background:none;border:1px solid var(--border);color:var(--inkMid);padding:6px 16px;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;cursor:pointer}
+.bottom-nav button:disabled{color:var(--borderLight);cursor:default}
+.bottom-nav button.next{background:var(--rust);border-color:var(--rust);color:var(--bg);font-weight:600}
+.bottom-nav button.next:disabled{background:none;border-color:var(--border);color:var(--borderLight)}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:5px;height:5px;background:var(--border);border-radius:3px;cursor:pointer;transition:all .25s ease}
+.dot.active{width:20px;background:var(--rust)}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:var(--bgDark);border:1px solid var(--borderLight);padding:22px}
+.card-top{border-top:3px solid var(--rust)}
+.card-top-teal{border-top:3px solid var(--teal)}
+.card-top-gold{border-top:3px solid var(--gold)}
+.card .card-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.card .card-label.rust{color:var(--rustLight)}.card .card-label.teal{color:var(--tealLight)}.card .card-label.gold{color:var(--goldLight)}
+.card h3{font-size:14px;font-weight:700;margin-bottom:8px;line-height:1.3}
+.card p{font-size:13px;color:var(--inkMid);margin:0;line-height:1.6}
+
+.timeline-item{display:flex;gap:0;align-items:stretch;margin-bottom:4px}
+.timeline-line{display:flex;flex-direction:column;align-items:center;width:32px;flex-shrink:0}
+.timeline-line .bar{width:3px;flex:1;background:var(--borderLight)}
+.timeline-line .bar.hidden{background:transparent}
+.timeline-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;border:2px solid var(--bg);z-index:1}
+.timeline-content{flex:1;background:var(--bgDark);border:1px solid var(--borderLight);border-left:3px solid var(--rust);padding:18px 20px;margin:4px 0}
+
+.phase{background:var(--bgDark);border:1px solid var(--borderLight);border-left:4px solid var(--rust);padding:20px 22px;margin-bottom:14px}
+.phase .phase-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.phase .phase-num{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.phase .phase-title{font-size:16px;font-weight:700}
+.phase .phase-dur{font-family:var(--mono);font-size:10px;color:var(--inkLight);background:var(--bgDeep);padding:4px 10px;border:1px solid var(--borderLight)}
+.phase ul{margin:0;padding:0 0 0 16px}.phase li{font-size:13px;color:var(--inkMid);margin-bottom:6px;line-height:1.6}
+
+.build-item{background:var(--bgDark);border:1px solid var(--borderLight);border-top:3px solid var(--rust);padding:20px 22px;margin-bottom:10px}
+.build-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.build-name{font-size:15px;font-weight:700;margin-bottom:3px}
+.build-tag{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+.build-status{font-family:var(--mono);font-size:9px;color:var(--inkLight);background:var(--bgDeep);padding:3px 8px;border:1px solid var(--borderLight)}
+.build-stack{font-family:var(--mono);font-size:10px;color:var(--inkLight);background:var(--bg);padding:8px 12px;border:1px solid var(--borderLight);margin-top:10px}
+
+.budget-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
+.budget-table th{text-align:left;padding:10px 16px;color:var(--rust);font-size:9px;letter-spacing:2px;text-transform:uppercase;background:var(--bgDeep);border-bottom:2px solid var(--border)}
+.budget-table td{padding:12px 16px;border-bottom:1px solid var(--borderLight)}
+.budget-table tr:nth-child(even) td{background:var(--bgDark)}
+.budget-table tfoot td{border-top:2px solid var(--border);background:var(--bgDeep);font-weight:700}
+.budget-table .amount{color:var(--rust);font-weight:600}
+
+.arch-node{cursor:pointer}.arch-node text{pointer-events:none}
+.arch-detail{border-top:1px solid var(--borderLight);margin-top:16px;padding-top:16px;min-height:60px}
+.arch-hint{font-family:var(--mono);font-size:11px;color:var(--border);text-align:center;padding-top:8px}
+
+.cta-box{background:var(--bgDark);border:2px solid var(--border);padding:36px;text-align:center}
+.cta-label{font-family:var(--mono);font-size:9px;color:var(--rust);letter-spacing:4px;text-transform:uppercase;margin-bottom:14px}
+.cta-heading{font-size:26px;font-weight:700;font-style:italic;letter-spacing:-.5px;line-height:1.2;margin-bottom:10px}
+.cta-sub{color:var(--inkLight);max-width:480px;margin:0 auto 20px;font-family:var(--mono);font-size:12px;line-height:1.6}
+
+.info-row{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--borderLight);align-items:start}
+.info-label{font-family:var(--mono);font-size:9px;color:var(--rust);letter-spacing:2px;text-transform:uppercase;line-height:1.6;padding-top:3px}
+
+.ask-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ask-card{background:var(--bgDark);border:1px solid var(--borderLight);padding:16px 18px}
+.ask-card h4{font-size:13px;font-weight:700;margin:0 0 5px}
+.ask-card p{font-family:var(--mono);font-size:11px;color:var(--inkLight);line-height:1.6;margin:0}
+
+@media(max-width:639px){
+  .header-inner{padding:14px 20px 0}
+  main{padding:18px 20px 0}
+  .bottom-nav{padding:12px 20px}
+  .grid-2,.grid-3,.ask-grid{grid-template-columns:1fr}
+  .info-row{grid-template-columns:1fr}
+  .menu-btn{display:block}
+  nav.tabs{display:none}
+  .mobile-strip{display:flex;align-items:center;gap:8px;padding-bottom:10px}
+  .mobile-strip .s-num{font-family:var(--mono);font-size:9px;color:var(--rustLight)}
+  .mobile-strip .s-name{font-family:var(--mono);font-size:10px;color:var(--rust);letter-spacing:2px;text-transform:uppercase;font-weight:600}
+  .mobile-strip .s-count{font-family:var(--mono);font-size:9px;color:var(--border);margin-left:auto}
+  .prepared{display:none}
+  .sub-title{display:none}
+  .tagline{font-size:11px}
+  .title{font-size:24px}
+  .cta-box{padding:28px 20px}
+  .cta-heading{font-size:20px}
+  body{padding-bottom:60px}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="top-anchor"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div style="flex:1;min-width:0">
+        <div class="kicker">The ARX Foundation</div>
+        <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+          <h1 class="title">Twyn</h1>
+          <span class="sub-title">Platform Proposal · v2.0 · December 2026</span>
+        </div>
+        <div class="tagline">A living knowledge infrastructure for transitional communities — pilot: Switchpoint CRC, St. George, UT</div>
+      </div>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      <div class="prepared">
+        <div class="dim" style="letter-spacing:2px;text-transform:uppercase;font-size:9px">Prepared for</div>
+        <div style="color:var(--inkMid)">Switchpoint CRC Leadership</div>
+      </div>
+    </div>
+
+    <div class="mobile-dropdown" id="mobile-menu"></div>
+    <div class="mobile-strip" id="mobile-strip"></div>
+
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+
+<main id="content"></main>
+
+<div class="bottom-nav">
+  <button onclick="goTo(active-1)" id="btn-prev">← PREV</button>
+  <div class="dots" id="dots"></div>
+  <button class="next" onclick="goTo(active+1)" id="btn-next">NEXT →</button>
+</div>
+
+<script>
+const SECTIONS = ["The Problem","The Name","The Platform","Architecture","Pilot","Tech Execution","Future Directions","Funding & IP","The ARX Foundation"];
+let active = 0;
+let menuOpen = false;
+
+const sections = [
+sectionProblem,sectionName,sectionPlatform,sectionArchitecture,sectionPilot,sectionTechExecution,sectionFutureDirections,sectionFunding,sectionARX
+];
+
+function goTo(i) {
+  if (i < 0 || i >= SECTIONS.length) return;
+  active = i;
+  menuOpen = false;
+  render();
+  document.getElementById('top-anchor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function toggleMenu() {
+  menuOpen = !menuOpen;
+  render();
+}
+
+function render() {
+  // Tabs
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = SECTIONS.map((s,i) =>
+    `<button class="${i===active?'active':''}" onclick="goTo(${i})"><span class="num">${String(i+1).padStart(2,'0')}</span>${s}</button>`
+  ).join('');
+
+  // Mobile
+  const menu = document.getElementById('mobile-menu');
+  const strip = document.getElementById('mobile-strip');
+  const btn = document.querySelector('.menu-btn');
+  if (btn) btn.textContent = menuOpen ? '✕' : '☰';
+
+  if (menuOpen) {
+    menu.style.display = 'block';
+    menu.innerHTML = SECTIONS.map((s,i) =>
+      `<button class="${i===active?'active':''}" onclick="goTo(${i})"><span class="num">${String(i+1).padStart(2,'0')}</span>${s}</button>`
+    ).join('');
+    strip.style.display = 'none';
+  } else {
+    menu.style.display = 'none';
+    strip.style.display = 'flex';
+    strip.innerHTML = `<span class="s-num">${String(active+1).padStart(2,'0')}</span><span class="s-name">${SECTIONS[active]}</span><span class="s-count">${active+1}/${SECTIONS.length}</span>`;
+  }
+
+  // Content
+  document.getElementById('content').innerHTML = sections[active]();
+
+  // Dots
+  document.getElementById('dots').innerHTML = SECTIONS.map((_,i) =>
+    `<div class="dot${i===active?' active':''}" onclick="goTo(${i})"></div>`
+  ).join('');
+
+  // Nav buttons
+  const prev = document.getElementById('btn-prev');
+  const next = document.getElementById('btn-next');
+  prev.disabled = active === 0;
+  next.disabled = active === SECTIONS.length - 1;
+  next.className = active === SECTIONS.length - 1 ? '' : 'next';
+}
+
+function label(t){return `<div class="label">${t}</div>`}
+function h2(t){return `<h2 class="sec">${t}</h2>`}
+function p(t){return `<p class="body">${t}</p>`}
+function divider(){return '<div class="divider"><div class="divider-dot"></div></div>'}
+function callout(t,cls=''){return `<div class="callout ${cls}"><p class="body" style="margin:0;font-style:italic">${t}</p></div>`}
+
+function sectionProblem(){
+  const problems = [
+    {t:"Knowledge dies with the shift",d:"One case manager knows a resident deeply — their triggers, their progress, what clicked last Tuesday. When that person clocks out or leaves the org, that knowledge is gone."},
+    {t:"The org sees fragments, not people",d:"A kitchen volunteer, a thrift store manager, and a job readiness facilitator all interact with the same resident daily. None of them know what the others know."},
+    {t:"External support is invisible",d:"A church volunteer, a former employer, a mentor — real people in a resident's life who want to help but have no way to coordinate with the team."},
+    {t:"Patterns never surface",d:"What interventions actually work? Which barriers come up most? The data lives in case notes scattered across people's heads and disconnected documents."},
+  ];
+  return label('The Problem') + h2('Case management runs on knowledge that disappears.') +
+    p("Transitional housing organizations like Switchpoint do extraordinarily complex work — running emergency services, employment coaching, mental health coordination, childcare, and housing navigation simultaneously. The staff are exceptional. The <em>knowledge infrastructure</em> they work inside is broken.") +
+    divider() +
+    `<div class="grid-2">${problems.map(x=>`<div class="card card-top"><div style="font-family:var(--mono);font-size:18px;color:var(--rustLight);margin-bottom:10px">◈</div><h3>${x.t}</h3><p>${x.d}</p></div>`).join('')}</div>` +
+    callout("This isn't a staffing problem or a training problem. It's an infrastructure problem. The knowledge exists — it just has no home, no structure, and no way to flow to the people who need it.") +
+    divider() + label('Scale of the gap') +
+    p('Switchpoint has helped <strong style="color:var(--rust)">6,159 individuals</strong> and served over <strong style="color:var(--rust)">35,000 people</strong> across all programs. Every one of those journeys generated knowledge that no longer exists in any useful form.');
+}
+
+function sectionName(){
+  return label('The Name') + h2('Twyn — two words, one idea.') +
+    p('The name carries a double meaning inseparable from the mission.') +
+    `<div class="grid-2" style="margin:32px 0">
+      <div class="card" style="border-top:4px solid var(--rust);padding:28px 24px"><div class="card-label rust">Meaning 01</div><div style="font-size:36px;font-weight:700;font-style:italic;letter-spacing:-1px;margin-bottom:14px;line-height:1">Twine</div><p>To weave together. Twyn takes fragmented knowledge scattered across staff, volunteers, external partners, and case files, and weaves it into a single coherent thread that doesn't fray when a shift ends or a case manager leaves.</p></div>
+      <div class="card" style="border-top:4px solid var(--teal);padding:28px 24px"><div class="card-label teal">Meaning 02</div><div style="font-size:36px;font-weight:700;font-style:italic;letter-spacing:-1px;margin-bottom:14px;line-height:1">Twin</div><p>A digital twin of a person — a living model that carries your full context forward. For someone who has to re-explain themselves to every new staff member: Twyn is the thing that already knows you.</p></div>
+    </div>` +
+    callout("For someone rebuilding their life — constantly re-introducing themselves to new staff, new programs, new gatekeepers — something that already holds your full humanity isn't a feature. It's the entire point.",'teal') +
+    divider() + label('What it isn\'t') +
+    `<p class="body" style="color:var(--inkLight);font-style:italic">Not a CRM. Not a database. Not a surveillance tool. Twyn holds context the way a trusted colleague holds context — with memory, with nuance, with the understanding that the details matter because the person matters.</p>`;
+}
+
+function sectionPlatform(){
+  const layers = [
+    {name:"Living Resident Profile",tag:"Core Layer",color:"var(--rust)",desc:"A continuously evolving narrative — structured enough to query, unstructured enough to hold a person's full complexity. Skills, barriers, relationships, wins, sensitivities, goals."},
+    {name:"Contextual Handoff",tag:"Shift Layer",color:"var(--rustMid)",desc:"When a shift changes, the next person gets a 'right now' summary — not the full file. What happened this week, what's sensitive, what's a good opener. AI-assisted, human-verified."},
+    {name:"Distributed Contributor Model",tag:"Team Layer",color:"var(--teal)",desc:"Kitchen staff, workshop facilitators, thrift store managers — everyone who touches a resident's life can add a lightweight note. That surfaces to the case manager by morning."},
+    {name:"External Network Layer",tag:"Community Layer",color:"var(--tealLight)",desc:"Employers, mentors, church volunteers, former residents — all can hold a node in someone's support web. Permissioned access. They see what helps them help, nothing more."},
+    {name:"Pattern Intelligence",tag:"Org Layer",color:"var(--gold)",desc:"What barriers come up most? What interventions produce housing stability? Which partners lead to real job placements? The data already exists — Twyn structures it enough to finally ask the questions."},
+  ];
+  return label('The Platform') + h2('Twyn — a living knowledge infrastructure for communities in transition.') +
+    p('Twyn is not a CRM. It\'s a <strong style="color:var(--rust)">knowledge graph</strong> — a system for holding, moving, and making useful the contextual understanding that currently lives only in people\'s heads.') +
+    divider() +
+    layers.map((l,i) => `<div class="timeline-item"><div class="timeline-line"><div class="bar${i===0?' hidden':''}"></div><div class="timeline-dot" style="background:${l.color}"></div><div class="bar${i===layers.length-1?' hidden':''}"></div></div><div class="timeline-content" style="border-left-color:${l.color}"><div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap"><div style="font-size:15px;font-weight:700">${l.name}</div><div style="font-family:var(--mono);font-size:9px;color:${l.color};letter-spacing:2px;text-transform:uppercase">${l.tag}</div></div><p>${l.desc}</p></div></div>`).join('') +
+    callout('Twyn is designed as an <strong>open standard</strong>, not a proprietary tool. The protocol for how communities hold knowledge about people in transition should belong to everyone. The ARX Foundation retains IP and will open-source the core.','teal');
+}
+
+function sectionArchitecture(){
+  return label('Architecture') + h2('Five layers. One living model of a person.') +
+    p('Twyn is built as a layered knowledge graph. Each layer has different access permissions, different contribution interfaces, and different views — but they all write to and read from the same underlying model of each resident.') +
+    `<div class="card" style="padding:24px;margin-bottom:24px">
+      <svg viewBox="0 0 100 100" style="width:100%;max-width:480px;display:block;margin:0 auto">
+        <line x1="50" y1="50" x2="20" y2="20" stroke="var(--borderLight)" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+        <line x1="50" y1="50" x2="80" y2="20" stroke="var(--borderLight)" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+        <line x1="50" y1="50" x2="20" y2="80" stroke="var(--borderLight)" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+        <line x1="50" y1="50" x2="80" y2="80" stroke="var(--borderLight)" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+        <line x1="20" y1="20" x2="80" y2="20" stroke="var(--borderLight)" stroke-width="0.5" stroke-dasharray="1.5,1"/>
+        <circle cx="50" cy="50" r="9" fill="var(--bgDark)" stroke="var(--rust)" stroke-width="1.5"/><circle cx="50" cy="50" r="5" fill="var(--rust)" opacity="0.3"/>
+        <text x="50" y="37" text-anchor="middle" fill="var(--inkMid)" font-size="3.5" font-family="Georgia" font-style="italic">Resident</text>
+        <text x="50" y="63" text-anchor="middle" fill="var(--rust)" font-size="2.5" font-family="monospace">Living Profile</text>
+        <circle cx="20" cy="20" r="7" fill="var(--bgDark)" stroke="var(--rustMid)" stroke-width="1"/>
+        <text x="20" y="9" text-anchor="middle" fill="var(--inkMid)" font-size="3.5" font-family="Georgia" font-style="italic">Case Manager</text>
+        <circle cx="80" cy="20" r="7" fill="var(--bgDark)" stroke="var(--teal)" stroke-width="1"/>
+        <text x="80" y="9" text-anchor="middle" fill="var(--inkMid)" font-size="3.5" font-family="Georgia" font-style="italic">Team Members</text>
+        <circle cx="20" cy="80" r="7" fill="var(--bgDark)" stroke="var(--tealLight)" stroke-width="1"/>
+        <text x="20" y="93" text-anchor="middle" fill="var(--inkMid)" font-size="3.5" font-family="Georgia" font-style="italic">Support Network</text>
+        <circle cx="80" cy="80" r="7" fill="var(--bgDark)" stroke="var(--gold)" stroke-width="1"/>
+        <text x="80" y="93" text-anchor="middle" fill="var(--inkMid)" font-size="3.5" font-family="Georgia" font-style="italic">Pattern Layer</text>
+      </svg>
+    </div>` +
+    divider() + label('Technical approach') +
+    `<div class="grid-2" style="margin-bottom:24px">${[
+      {l:"Data Model",d:"Graph-based. Resident nodes with typed relationship edges. Timestamped, attributable entries. JSON-LD exportable — open format, no lock-in."},
+      {l:"Permissions",d:"Role-based access. Case managers see everything. Team contributors see a limited view. External network sees only what helps them help."},
+      {l:"AI Layer",d:"Handoff summarization, pattern extraction, barrier taxonomy tagging. AI assists — it never decides. Humans review all synthesized outputs."},
+      {l:"Integration",d:"Built to integrate with existing case management tools (Apricot, Clarity, ETO) via API — not replace them. Twyn is the knowledge layer above the administrative layer."},
+    ].map(x=>`<div class="card"><div class="card-label rust">${x.l}</div><p>${x.d}</p></div>`).join('')}</div>`;
+}
+
+function sectionPilot(){
+  const phases = [
+    {n:"Phase 0",t:"Listening & Mapping",d:"Weeks 1–4",c:"var(--rust)",items:["Shadow 2–3 case managers through full shift cycles","Map every touchpoint a resident has with staff and volunteers","Audit existing documentation — what's captured, what disappears","Identify the 5 most critical knowledge handoff failure points"]},
+    {n:"Phase 1",t:"Profile Pilot",d:"Weeks 5–12",c:"var(--rustMid)",items:["Build living profiles for 10 consenting residents","Implement lightweight team contributor interface","Test contextual handoff summaries with case managers","Measure: does the incoming shift person feel more prepared?"]},
+    {n:"Phase 2",t:"Network Layer",d:"Months 4–6",c:"var(--teal)",items:["Extend permissioned access to 3–5 external partners","Add web/résumé build pipeline for residents","Run first tech literacy workshop cohort","Begin anonymized pattern reporting for leadership"]},
+    {n:"Phase 3",t:"Open & Expand",d:"Months 7–12",c:"var(--gold)",items:["Open-source the core Twyn protocol","Approach Salt Lake Switchpoint location for expansion","Apply for Year 2 grant funding with outcomes data","Begin conversations with other Utah transitional housing orgs"]},
+  ];
+  return label('Pilot: Switchpoint CRC') + h2('Where Twyn starts — and what we need to begin.') +
+    p('Switchpoint is the ideal pilot. It operates 24/7, has multiple distinct touchpoints per resident, and already has a philosophy of individualized, holistic care. The infrastructure gap is real and acknowledged.') +
+    callout("We're not asking to replace anything. We're asking to add a layer underneath the work already happening — one that makes that work more cumulative, more transferable, and more powerful over time.") +
+    divider() +
+    phases.map(ph => `<div class="phase" style="border-left-color:${ph.c}"><div class="phase-header"><div><div class="phase-num" style="color:${ph.c}">${ph.n}</div><div class="phase-title">${ph.t}</div></div><div class="phase-dur">${ph.d}</div></div><ul>${ph.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('') +
+    label('What we need from Switchpoint') +
+    `<div class="ask-grid">${[
+      ["Shadow access","2–3 case managers, 4 weeks, observe and listen"],
+      ["Staff point of contact","Someone who can flag where the system breaks most"],
+      ["10 consenting residents","For the profile pilot — fully voluntary, full control"],
+      ["Co-applicant on grants","Shared credit, stronger applications, shared benefit"],
+    ].map(([a,d])=>`<div class="ask-card"><h4>${a}</h4><p>${d}</p></div>`).join('')}</div>`;
+}
+
+function sectionTechExecution(){
+  return label('Technical Execution') + h2('What exists, what gets built, and how.') +
+    p('The MVP is a disciplined assembly of tools that already work — with custom software built precisely where no existing tool fills the gap.') +
+    divider() + label('Layer 01 — The Knowledge Core') +
+    `<div class="card" style="border-left:4px solid var(--rust);padding:22px 24px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <div style="font-size:15px;font-weight:700">Obsidian — Resident Profiles</div>
+        <div class="build-status">Exists · Configure</div>
+      </div>
+      <p class="body" style="margin-bottom:12px">Resident profiles as interlinked Markdown notes. Each resident gets templated fields — barriers, skills, goals, relationships, timeline — plus freeform narrative. Dataview enables live queries.</p>
+      <div class="grid-2">${[
+        {q:"Sync strategy",a:"Obsidian Sync Team seats short-term. Self-hosted Syncthing migration is the long-term path."},
+        {q:"Who uses it",a:"Case managers only at this layer. Full read/write access to resident vaults."},
+      ].map(x=>`<div style="background:var(--bg);border:1px solid var(--borderLight);padding:14px"><div class="card-label rust">${x.q}</div><p style="font-size:12px">${x.a}</p></div>`).join('')}</div>
+    </div>` +
+    divider() + label('Layer 02 — What Gets Built') +
+    p('Obsidian handles the knowledge core for trained staff. But the distributed contributor model requires a custom lightweight web app.') +
+    [
+      {name:"Twyn Contributor App",tag:"Build from scratch",c:"var(--rust)",s:"Core MVP",desc:"Dead-simple mobile-first web app. Pick a resident, add a note, submit. Notes flow into the Obsidian vault via API.",stack:"React frontend · FastAPI backend · REST bridge to Obsidian vault"},
+      {name:"Handoff Summary Engine",tag:"Build from scratch",c:"var(--rustMid)",s:"Core MVP",desc:"AI-assisted layer that reads recent vault activity and generates structured briefings. Human-reviewed before handoff.",stack:"Python · Anthropic API · Obsidian vault read via local API plugin"},
+      {name:"External Network Portal",tag:"Build from scratch",c:"var(--teal)",s:"Phase 2",desc:"Permissioned read-only portal for external supporters. They can signal offers which surface to the case manager.",stack:"React · FastAPI · JWT-based permissioned access"},
+      {name:"Pattern Intelligence Dashboard",tag:"Build from scratch",c:"var(--gold)",s:"Phase 3",desc:"Aggregated, anonymized reporting for leadership. Which barriers recur? What intervention sequences correlate with stable housing?",stack:"Dataview · Python aggregation · React dashboard"},
+    ].map(b=>`<div class="build-item" style="border-top-color:${b.c}"><div class="build-header"><div><div class="build-name">${b.name}</div><div class="build-tag" style="color:${b.c}">${b.tag}</div></div><div class="build-status">${b.s}</div></div><p class="body" style="font-size:13px">${b.desc}</p><div class="build-stack">${b.stack}</div></div>`).join('');
+}
+
+function sectionFutureDirections(){
+  const items = [
+    {h:"Near-term · Year 2",c:"var(--rust)",t:"Native Mobile App",d:"React Native build — push notifications for handoff summaries, quick-add note, offline-first for spotty shelter WiFi."},
+    {h:"Near-term · Year 2",c:"var(--rust)",t:"Self-Hosted Sync",d:"Migrate from Obsidian Sync to self-hosted CouchDB — zero per-seat cost, full data sovereignty. Resident data never touches a third-party server."},
+    {h:"Mid-term · Year 2–3",c:"var(--teal)",t:"Local AI Layer",d:"Locally-running model on-premise. Resident data never leaves the server. For orgs serving vulnerable populations, on-prem AI is the ethical baseline."},
+    {h:"Mid-term · Year 2–3",c:"var(--teal)",t:"HMIS Integration",d:"Auto-generating HUD-compliant exports, pulling HMIS records to seed profiles. No double-entry."},
+    {h:"Long-term · Year 3+",c:"var(--gold)",t:"ActivityPub Network",d:"Federated external supporter network via ActivityPub. A mentor at one org becomes a resource across the network. No central authority."},
+    {h:"Long-term · Year 3+",c:"var(--gold)",t:"Resident-Owned Profile",d:"The end state: a resident who owns their profile and carries it with them across shelters, programs, and life transitions. Their story belongs to them."},
+  ];
+  return label('Future Directions') + h2('Where Twyn goes after it works.') +
+    p('The pilot proves one thing: that living knowledge infrastructure makes a measurable difference. Once proven, the platform has a clear expansion path.') +
+    divider() +
+    items.map((it,i)=>`<div class="timeline-item"><div class="timeline-line"><div class="bar"></div><div class="timeline-dot" style="background:${it.c}"></div><div class="bar"></div></div><div class="timeline-content" style="border-left-color:${it.c}"><div style="font-family:var(--mono);font-size:9px;color:${it.c};letter-spacing:2px;text-transform:uppercase;margin-bottom:5px">${it.h}</div><div style="font-size:15px;font-weight:700;margin-bottom:8px">${it.t}</div><p>${it.d}</p></div></div>`).join('') +
+    divider() +
+    callout('The resident-owned profile is the north star. Every architectural decision — open data formats, local-first sync, permissioned access — is made with that end state in mind.','gold');
+}
+
+function sectionFunding(){
+  return label('Funding & IP') + h2('Who owns it, who funds it, and how it grows.') +
+    p('Twyn is an ARX Foundation project. The intellectual property belongs to The ARX Foundation. This means the platform can be open-sourced, that no single corporate interest can privatize it, and that it serves the mission permanently.') +
+    divider() + label('Grant Targets') +
+    `<div class="grid-3" style="margin-bottom:28px">${[
+      {n:"HUD ConnectHome",a:"Up to $250K",s:"Federal · Rolling",d:"Digital inclusion for HUD-assisted communities"},
+      {n:"Spectrum Digital Education",a:"$2.5K–$50K",s:"2026 Cycle",d:"Digital literacy + workforce readiness infrastructure"},
+      {n:"Robert Wood Johnson",a:"Up to $500K",s:"Health equity",d:"Community health + social determinants"},
+      {n:"Verizon Workforce Dev",a:"Up to $25K",s:"Rolling",d:"Workforce development + digital inclusion"},
+      {n:"AWS Imagine Grant",a:"Credits + Cash",s:"Annual",d:"Cloud infrastructure credits"},
+      {n:"AmeriCorps VISTA",a:"Stipend + Edu Award",s:"Program",d:"Program Director stipend pathway"},
+    ].map(g=>`<div class="card"><div style="font-size:13px;font-weight:600;margin-bottom:5px;line-height:1.4">${g.n}</div><div style="font-family:var(--mono);font-size:14px;color:var(--rust);font-weight:700">${g.a}</div><div style="font-family:var(--mono);font-size:9px;color:var(--inkLight);margin-top:3px;letter-spacing:1px;text-transform:uppercase">${g.s}</div><div style="font-size:11px;color:var(--inkLight);margin-top:8px;line-height:1.5;border-top:1px solid var(--borderLight);padding-top:8px">${g.d}</div></div>`).join('')}</div>` +
+    label('Budget (12-month pilot)') +
+    `<div style="border:1px solid var(--borderLight);overflow:hidden;margin-bottom:24px"><table class="budget-table"><thead><tr><th>Line Item</th><th>Annual</th></tr></thead><tbody>
+      <tr><td>Program Director Stipend</td><td class="amount">$30,000</td></tr>
+      <tr><td>Development Costs</td><td class="amount">$4,800</td></tr>
+      <tr><td>Switchpoint Fiscal Sponsorship Fee (~10%)</td><td class="amount">$3,500</td></tr>
+      <tr><td>Research & Documentation</td><td class="amount">$2,400</td></tr>
+      <tr><td>Workshop Materials & Ops</td><td class="amount">$1,200</td></tr>
+    </tbody><tfoot><tr><td>TOTAL</td><td class="amount" style="font-size:16px">$41,900</td></tr></tfoot></table></div>` +
+    callout('Grant target: <strong style="color:var(--rust)">$60,000</strong> across 2–3 funders. Buffer covers contingency and seed funding for Year 2 expansion.');
+}
+
+function sectionARX(){
+  return label('The ARX Foundation') + h2('Who\'s building this — and why it matters that it\'s us.') +
+    p('My name is Elryan. I\'m a biomedical engineer and AI automation professional based in St. George, Utah. I founded The ARX Foundation as a long-horizon technology nonprofit — building open infrastructure that expands human capability and dignity.') +
+    p('I carry student loan debt. My wife and I are working toward our first home. The person proposing to build infrastructure for people navigating housing instability is himself navigating financial precarity. That\'s not a liability — it\'s a reason the mission is real.') +
+    callout("Twyn isn't a side project or a portfolio piece. It's the kind of open infrastructure work The ARX Foundation exists to do — building systems that should exist, that no one else is building, that outlast any single organization's funding cycle.") +
+    divider() + label('Why ARX builds this') +
+    [
+      {l:"Mission alignment",d:"ARX's core work is augmenting human experience through open systems. A knowledge infrastructure for people rebuilding their lives is exactly the mission."},
+      {l:"IP protection",d:"ARX holding the IP means it stays open, forever, by design. No privatization, no pricing out of reach."},
+      {l:"Technical depth",d:"Full-stack development, AI tooling, graph databases, API integration, UI/UX — the full scope is within ARX's existing capability."},
+      {l:"Long-term presence",d:"St. George is family roots. Sessions are designed remote-first — teaching residents to operate in distributed environments is half the program."},
+      {l:"Cognitive OS",d:"ARX already ships provisioned devices to Switchpoint — focus-first phones with FOSS apps, resource pages, and anti-distraction configs. Twyn is the next layer."},
+    ].map(x=>`<div class="info-row"><div class="info-label">${x.l}</div><p class="body" style="margin:0;font-size:14px">${x.d}</p></div>`).join('') +
+    divider() +
+    `<div class="cta-box">
+      <div class="cta-label">Next Step</div>
+      <div class="cta-heading">A 45-minute working session.</div>
+      <div class="cta-sub">Not a pitch meeting. A working session — walk me through your biggest case management pain points and I'll show you what Twyn looks like solving them, live.</div>
+      <div><span class="chip">Elryan</span><span class="chip">The ARX Foundation</span><span class="chip">thearxfoundation@gmail.com</span></div>
+    </div>`;
+}
+
+render();
+</script>
+</body>
+</html>
